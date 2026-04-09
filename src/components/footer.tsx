@@ -65,9 +65,9 @@ const links: link[][] = [
 function Footer() {
   return (
     <footer className="w-full items-center bg-primary-blue flex flex-col gap-4 pt-10">
-      <div className="max-w-5xl w-full flex justify-between pb-10">
-        <div className="grid grid-cols-3 gap-16 w-fit justify-center">
-          <div className="flex flex-col justify-between gap-4 items-start">
+      <div className="max-w-5xl w-full flex flex-col lg:flex-row justify-between pb-10 items-center lg:items-stretch gap-8 lg:gap-0">
+        <div className="flex flex-col lg:grid lg:grid-cols-3 gap-8 lg:gap-16 w-fit justify-center items-center lg:items-start text-center lg:text-left">
+          <div className="flex flex-col justify-between gap-8 lg:gap-4 items-center lg:items-start">
             <img
               className="max-w-36 h-10 overflow-hidden -mt-2"
               src="/images/logo-light.svg"
@@ -82,7 +82,7 @@ function Footer() {
             </div>
           </div>
           {links.map((group, index) => (
-            <ul key={index}>
+            <ul key={index} className="flex flex-col items-center lg:items-start">
               {group.map(({ href, title }) => (
                 <li key={title}>
                   <a href={href}>{title}</a>
@@ -92,7 +92,7 @@ function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col items-end gap-4">
+        <div className="flex flex-col items-center lg:items-end gap-6 lg:gap-4 mt-4 lg:mt-0">
           <button className="primary-button linear-gradient text-xs">
             Request Invite
           </button>
